@@ -14,6 +14,8 @@ public class Ticket {
     private final LocalDateTime createdAt;
     private TicketCategory category;
     private TicketPriority priority;
+    private String requester;
+    private String assignee;
 
     public Ticket(String title, String description, TicketStatus status, LocalDateTime createdAt) {
         this.title = title;
@@ -72,5 +74,23 @@ public class Ticket {
 
     public void setPriority(TicketPriority priority) {
         this.priority = priority;
+    }
+
+    /** Username of the person who opened the ticket. */
+    public String getRequester() {
+        return requester;
+    }
+
+    public void setRequester(String requester) {
+        this.requester = requester;
+    }
+
+    /** Username of the technician the ticket is assigned to, or null. */
+    public String getAssignee() {
+        return assignee;
+    }
+
+    public void setAssignee(String assignee) {
+        this.assignee = assignee;
     }
 }
