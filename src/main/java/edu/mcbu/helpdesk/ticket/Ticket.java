@@ -48,15 +48,7 @@ public class Ticket {
      * @throws InvalidTransitionException if the move is not allowed from the current status
      */
     public void transitionTo(TicketStatus target) {
-        boolean allowed = switch (status) {
-            case NEW -> target == TicketStatus.ASSIGNED;
-            case ASSIGNED -> target == TicketStatus.IN_PROGRESS;
-            case IN_PROGRESS -> target == TicketStatus.RESOLVED;
-            case RESOLVED -> target == TicketStatus.CLOSED || target == TicketStatus.REOPENED;
-            case CLOSED -> target == TicketStatus.REOPENED;
-            case REOPENED -> target == TicketStatus.IN_PROGRESS;
-        };
-        if (!allowed) {
+        if (!status.canTransitionTo(target)) {
             throw new InvalidTransitionException(status, target);
         }
         this.status = target;
