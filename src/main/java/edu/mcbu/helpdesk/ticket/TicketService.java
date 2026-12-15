@@ -23,10 +23,14 @@ public class TicketService {
      * @throws IllegalArgumentException if the title is null or blank
      */
     public Ticket create(String title, String description) {
+        requireValidTitle(title);
+        LocalDateTime createdAt = LocalDateTime.now(clock);
+        return new Ticket(title, description, TicketStatus.NEW, createdAt);
+    }
+
+    private static void requireValidTitle(String title) {
         if (title == null || title.isBlank()) {
             throw new IllegalArgumentException("Ticket title must not be blank");
         }
-        LocalDateTime createdAt = LocalDateTime.now(clock);
-        return new Ticket(title, description, TicketStatus.NEW, createdAt);
     }
 }
