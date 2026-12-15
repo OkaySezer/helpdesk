@@ -12,6 +12,8 @@ public class Ticket {
     private final String description;
     private final TicketStatus status;
     private final LocalDateTime createdAt;
+    private TicketCategory category;
+    private TicketPriority priority;
 
     public Ticket(String title, String description, TicketStatus status, LocalDateTime createdAt) {
         this.title = title;
@@ -42,5 +44,21 @@ public class Ticket {
 
     public LocalDateTime getCreatedAt() {
         return createdAt;
+    }
+
+    public TicketCategory getCategory() {
+        return category;
+    }
+
+    public void setCategory(TicketCategory category) {
+        this.category = category;
+    }
+
+    public TicketPriority getPriority() {
+        return priority;
+    }
+
+    public void setPriority(TicketPriority priority) {
+        this.priority = priority;
     }
 }
