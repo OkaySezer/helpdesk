@@ -47,7 +47,7 @@ affected non-user (e.g. a department office that depends on resolved outages).
   implementation and reviews. No permanently isolated modules.
   - A: requirements, SRS, UML, change log
   - B: CI pipeline, Docker, deployment, rollback
-  - C: Jira board, flow metrics, risk register, defect log
+  - C: GitHub Projects board, flow metrics, risk register, defect log
 
 ### Board & policies
 - Columns: `Backlog → Ready → In Progress → Review → Done`
@@ -66,7 +66,7 @@ required docs updated · no unresolved critical defect.
 ## 3. Tech stack & commands
 
 Java 21 · Spring Boot 4.2 · Maven (wrapper) · JUnit 5 · JaCoCo · PostgreSQL · Testcontainers ·
-Docker Compose · GitHub Actions (or Jenkins if required) · Jira.
+Docker Compose · GitHub Actions (or Jenkins if required) · GitHub Projects.
 
 ```bash
 ./mvnw test          # build + run tests          (Windows: mvnw.cmd test)
@@ -86,7 +86,7 @@ Docker Compose · GitHub Actions (or Jenkins if required) · Jira.
 ## 4. Git workflow
 
 - `main` is protected: no direct pushes; merge requires green CI + ≥ 1 approval from another member.
-- One short-lived branch per Jira item: `HD-<id>-short-description` (e.g. `HD-7-reopen-limit`).
+- One short-lived branch per work item: `HD-<id>-short-description` (e.g. `HD-7-reopen-limit`).
 - Every commit message starts with the item ID: `HD-7 ...`.
 - Every PR is reviewed by another member; comments should address behavior, requirements,
   tests or maintainability (plain "LGTM" is weak evidence). For paired work, the third member reviews.
@@ -125,16 +125,22 @@ Docker Compose · GitHub Actions (or Jenkins if required) · Jira.
 Also: risk register, change log, defect log, independent setup attempt, rollback/recovery
 demo, evidence index, final report, ~15 min demo + individual defense.
 
-## 7. Four-week plan (confirm checkpoint dates with the instructor)
+## 7. Six-week plan (confirm checkpoint dates with the instructor)
 
-1. **Week 1** — repo, Jira, CI; client & stakeholders; elicitation; first requirements +
-   acceptance criteria; DoD; first TDD cycle (ticket creation).
-2. **Week 2** — lifecycle & permissions via TDD; assignment; SRS draft + UML; stakeholder
-   review; interim report (date to confirm).
-3. **Week 3** — escalation change + regression tests; SLA/deadline rules with controlled
+The instructor's guide runs the project over **six weeks**: an integrated progress report at
+the **end of week 3** and final delivery + defense at the **end of week 6**.
+
+1. **Week 1** — repo, GitHub Projects, CI; client & stakeholders; elicitation; first
+   requirements + acceptance criteria; DoD; first TDD cycle (ticket creation).
+2. **Week 2** — lifecycle, assignment & classification via TDD; SRS draft begins; UML started.
+3. **Week 3** — SRS + UML finished; permissions, resolution-note & reopen-limit rules via TDD;
+   stakeholder review; **integrated progress report (end of week 3)**.
+4. **Week 4** — escalation change + regression tests; SLA/deadline rules with controlled
    clock; Docker + test deployment; dashboard; process improvement #1.
-4. **Week 4** — integration & acceptance tests, coverage, fault injection; rollback rehearsal;
-   independent setup; improvement #2; defect log; evidence index, final report, demo.
+5. **Week 5** — integration & acceptance tests, coverage, fault injection; rollback rehearsal;
+   independent setup; defect log.
+6. **Week 6** — process improvement #2; evidence index; final report; **final delivery +
+   ~15 min demo + individual defense (end of week 6)**.
 
 CI runs from week 1. Do not postpone tests, Docker or docs to the last week.
 

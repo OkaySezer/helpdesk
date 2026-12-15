@@ -1,6 +1,6 @@
 # Initial Product Backlog — IT Help Desk (Topic 4)
 
-Ordered backlog to seed the Jira board (project key **HD**). Each item is small enough
+Ordered backlog that seeds the GitHub Projects board (*Help Desk Kanban*). Each item is small enough
 for ≤ 2 days. Acceptance criteria use Given–When–Then where a rule is involved. Items
 marked **(TDD core)** are business rules written test-first (Red→Green→Refactor).
 Items marked **(change)** are the planned requirement change.
@@ -74,14 +74,14 @@ A ticket cannot become **Resolved** without a resolution note.
   attempted by the technician, then status becomes **Resolved** and the note is stored.
 
 ### HD-9 — Reopening limit  **(TDD core)**
-A closed ticket can be reopened at most **N** times (default N = 2).
+A closed ticket can be reopened at most **N** times (default N = 2 — *assumption, to confirm with the simulated client; logged in HD-17 elicitation*).
 - **AC (within limit):** Given a **Closed** ticket reopened fewer than N times, when it is
   reopened, then status becomes **Reopened** (→ In Progress) and the reopen counter increments.
 - **AC (at limit):** Given a ticket already reopened N times, when reopen is attempted, then
   it is rejected and the ticket stays **Closed**.
 
 ### HD-10 — SLA first-response deadline  **(TDD core, controlled clock)**
-High-priority tickets must get a first response within X hours (default X = 4).
+High-priority tickets must get a first response within X hours (default X = 4 — *assumption, to confirm with the simulated client; logged in HD-17 elicitation*).
 - **AC (boundary):** Given a High-priority ticket created at a fixed clock time, when exactly
   X hours pass with no first response, then it is flagged as **SLA breached**; at X hours
   minus one minute it is **not** breached. (Use `Clock.fixed(...)` in tests.)
@@ -107,6 +107,5 @@ change log → revised acceptance criteria → revised tests → implementation 
 - **HD-16** — Requirement → test traceability table.
 - **HD-17** — Elicitation evidence (simulated-client interview + document analysis).
 
-> Note: The IDs here are the planned Jira keys. When you create the issues in Jira with
-> project key **HD**, Jira will number them `HD-1, HD-2, …` in creation order — create them
-> in this order so the keys line up, or adjust the numbers in later commits to match.
+> Note: Each item ID `HD-<n>` is tracked as GitHub issue **#n** on the *Help Desk Kanban*
+> board; the issues were created in this order so the numbers line up (HD-1 = #1, HD-2 = #2, …).
