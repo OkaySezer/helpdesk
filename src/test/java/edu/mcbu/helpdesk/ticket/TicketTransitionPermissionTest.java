@@ -60,7 +60,12 @@ class TicketTransitionPermissionTest {
 
     @Test
     void assignedTechnician_canResolve() {
-        assertAllowed(aliceTicketAssignedToTom(TicketStatus.IN_PROGRESS), TicketStatus.RESOLVED, TOM_ASSIGNED_TECH);
+        // HD-8: resolving now requires a resolution note, so this goes through resolve()
+        Ticket ticket = aliceTicketAssignedToTom(TicketStatus.IN_PROGRESS);
+
+        service.resolve(ticket.getId(), TOM_ASSIGNED_TECH, "Reset the VPN profile.");
+
+        assertThat(service.get(ticket.getId()).getStatus()).isEqualTo(TicketStatus.RESOLVED);
     }
 
     @Test

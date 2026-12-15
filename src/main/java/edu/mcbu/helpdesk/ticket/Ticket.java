@@ -16,6 +16,7 @@ public class Ticket {
     private TicketPriority priority;
     private String requester;
     private String assignee;
+    private String resolutionNote;
 
     public Ticket(String title, String description, TicketStatus status, LocalDateTime createdAt) {
         this.title = title;
@@ -92,5 +93,10 @@ public class Ticket {
 
     public void setAssignee(String assignee) {
         this.assignee = assignee;
+    }
+
+    /** Why and how the ticket was resolved; null until it is resolved. */
+    public String getResolutionNote() {
+        return resolutionNote;
     }
 }

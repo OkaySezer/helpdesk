@@ -108,6 +108,20 @@ public class TicketService {
         return move(ticket, target);
     }
 
+    /**
+     * Resolve a ticket on behalf of {@code actor}, recording a resolution note.
+     *
+     * @throws IllegalArgumentException          if the actor is null
+     * @throws InvalidTransitionException        if the ticket cannot be resolved from its status
+     * @throws TransitionNotPermittedException   if the actor may not resolve it
+     * @throws ResolutionNoteRequiredException   if the note is null or blank
+     * @throws TicketNotFoundException           if no ticket has that id
+     */
+    public Ticket resolve(long id, Actor actor, String resolutionNote) {
+        // HD-8 red: no behaviour yet
+        return get(id);
+    }
+
     private Ticket move(Ticket ticket, TicketStatus target) {
         ticket.transitionTo(target);
         return repository.save(ticket);
