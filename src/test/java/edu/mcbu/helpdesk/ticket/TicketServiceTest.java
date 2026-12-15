@@ -16,7 +16,8 @@ class TicketServiceTest {
 
     private final Clock fixedClock =
             Clock.fixed(Instant.parse("2026-01-15T10:00:00Z"), ZoneOffset.UTC);
-    private final TicketService service = new TicketService(fixedClock);
+    private final TicketService service =
+            new TicketService(fixedClock, new InMemoryTicketRepository());
 
     @Test
     void create_setsStatusNewTitleAndTimestamp() {
