@@ -48,6 +48,11 @@ public class TicketService {
                 .orElseThrow(() -> new TicketNotFoundException(id));
     }
 
+    /** Classify a ticket with a category and priority. HD-4 (red): not implemented yet. */
+    public Ticket classify(long id, TicketCategory category, TicketPriority priority) {
+        return null;
+    }
+
     private static void requireValidTitle(String title) {
         if (title == null || title.isBlank()) {
             throw new IllegalArgumentException("Ticket title must not be blank");
