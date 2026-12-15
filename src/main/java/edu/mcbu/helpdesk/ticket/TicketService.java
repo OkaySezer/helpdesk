@@ -92,8 +92,36 @@ public class TicketService {
      * @throws TicketNotFoundException           if no ticket has that id
      */
     public Ticket transition(long id, TicketStatus target, Actor actor) {
-        // HD-7 red: permissions not checked yet
-        return transition(id, target);
+        if (actor == null) {
+            throw new IllegalArgumentException("Actor must not be null");
+        }
+        if (target == null) {
+            throw new IllegalArgumentException("Target status must not be null");
+        }
+        Ticket ticket = get(id);
+        TicketStatus from = ticket.getStatus();
+        if (!from.canTransitionTo(target)) {
+            throw new InvalidTransitionException(from, target);
+        }
+        if (!isPermitted(ticket, target, actor)) {
+            throw new TransitionNotPermittedException(actor, from, target);
+        }
+        ticket.transitionTo(target);
+        return repository.save(ticket);
+    }
+
+    private static boolean isPermitted(Ticket ticket, TicketStatus target, Actor actor) {
+        boolean isAssignedTechnician = actor.role() == Role.TECHNICIAN
+                && actor.username().equals(ticket.getAssignee());
+        boolean isOwnRequester = actor.role() == Role.REQUESTER
+                && actor.username().equals(ticket.getRequester());
+        boolean isSupervisor = actor.role() == Role.SUPERVISOR;
+        return switch (target) {
+            case ASSIGNED -> actor.role() == Role.TECHNICIAN || isSupervisor;
+            case IN_PROGRESS, RESOLVED -> isAssignedTechnician;
+            case CLOSED, REOPENED -> isOwnRequester || isSupervisor;
+            case NEW -> false;
+        };
     }
 
     private static void requireValidTitle(String title) {
