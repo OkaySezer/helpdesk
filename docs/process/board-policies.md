@@ -1,8 +1,9 @@
 # Kanban Board Policies
 
 Primary method: **Kanban** (team of 3). This file defines the workflow, entry/exit
-policies, WIP limits and the flow metrics we track. The live board is in Jira
-(project key **HD**); this document is the versioned, reviewable copy of its policies.
+policies, WIP limits and the flow metrics we track. The live board is a **GitHub
+Projects** board (*Help Desk Kanban*); this document is the versioned, reviewable
+copy of its policies.
 
 ## Workflow (columns)
 
@@ -15,7 +16,7 @@ policies, WIP limits and the flow metrics we track. The live board is in Jira
 - **Done** — merged to `main`, Definition of Done met.
 
 A work item represents one small, independently mergeable change (a requirement,
-rule, or fix), identified by its Jira ID `HD-<n>`.
+rule, or fix), identified by its item ID `HD-<n>`, tracked as GitHub issue #n.
 
 ## WIP limits
 
@@ -27,6 +28,12 @@ rule, or fix), identified by its Jira ID `HD-<n>`.
 **Breach policy:** a WIP breach is allowed only when explicitly recorded — note the
 item, the date and the reason on the card and in the sync notes. Prefer swarming on
 Review items over exceeding the limit.
+
+### Recorded WIP breaches
+
+| Date | Column | Limit | Actual | Items | Reason & action |
+|---|---|---|---|---|---|
+| 2026-12-15 | Review | 2 | 4 | HD-2 (#20), HD-3 (#21), HD-4 (#22), HD-18 (#19) | Feature PRs were opened ahead (TDD cycles finished) while both teammates' collaborator invitations were still pending, so no one could review or merge yet. No new work was pulled into In Progress during the breach — we swarm on review instead. **Action:** teammates accept their invitations and review in merge order #20 → #21 → #22 to bring Review back under the limit. |
 
 ## Entry / exit policies
 
@@ -47,9 +54,9 @@ Review items over exceeding the limit.
   moment it **enters Done**. (Time spent in Backlog/Ready is *not* counted.)
 - **Work item age** — for items still in progress, time since they entered In Progress.
 
-Jira reports used: **Control Chart** (cycle time), **Cumulative Flow Diagram** (WIP
-and bottlenecks), **Throughput/Velocity** (items done per period). We analyze at
-least one observed bottleneck and record the action taken.
+We read these from the board's **Insights** charts in GitHub Projects, and compute
+them from issue/PR timestamps where a chart is not enough. We analyze at least one
+observed bottleneck and record the action taken.
 
 ## Cadence
 
