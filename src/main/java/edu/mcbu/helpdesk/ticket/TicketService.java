@@ -1,6 +1,7 @@
 package edu.mcbu.helpdesk.ticket;
 
 import java.time.Clock;
+import java.time.LocalDateTime;
 
 /**
  * Application service for help-desk tickets.
@@ -19,9 +20,13 @@ public class TicketService {
     /**
      * Create a new ticket from a requester's title and description.
      *
-     * <p>HD-2 (red): not implemented yet.
+     * @throws IllegalArgumentException if the title is null or blank
      */
     public Ticket create(String title, String description) {
-        return null;
+        if (title == null || title.isBlank()) {
+            throw new IllegalArgumentException("Ticket title must not be blank");
+        }
+        LocalDateTime createdAt = LocalDateTime.now(clock);
+        return new Ticket(title, description, TicketStatus.NEW, createdAt);
     }
 }
