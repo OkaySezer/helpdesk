@@ -38,7 +38,8 @@ Review items over exceeding the limit.
 
 | Date | Column | Limit | Actual | Items | Reason & action |
 |---|---|---|---|---|---|
-| 2026-12-15 | Review | 2 | 5 | HD-2 (#20), HD-3 (#21), HD-4 (#22), HD-18 (#19), HD-6 (#23) | Feature PRs were opened ahead (TDD cycles finished) while both teammates' collaborator invitations were still pending, so no one could review or merge yet; HD-6 (#23) joined Review once a teammate got board access. No new work was pulled into In Progress during the breach — we swarm on review instead. **Action:** cross-review and merge the stack to `main` (#20 → #21 → #22), then retarget and merge #23, bringing Review back under the limit. |
+| 2026-12-15 | Review | 2 | 6 (peak) | HD-18 (#19), HD-2 (#20), HD-3 (#21), HD-4 (#22), HD-6 (#23), HD-7 (#24) | HD-3 and HD-4 were opened on top of HD-2 while both teammates' collaborator invitations were still pending, so nothing could be reviewed or merged. After the reviews arrived, approved PRs still waited for a merge while the stack kept growing (HD-6, HD-7). **Action:** merge in order (#19, #20 → #21 → #22), then retarget, review and merge #23 and #24. |
+| 2026-12-15 | In Progress (entry rule) | Review ≤ 2 before pulling | Review at 5–6 | HD-7, HD-8 | Both items were pulled into In Progress while Review was already over its limit (HD-7 at 21:26, HD-8 at 21:41, +03:00), against the rule "if Review is full, review before pulling new work". **Action:** HD-8 was moved back to Ready at 21:49; its Red commit `f386483` stays on branch `HD-8-resolution-note` and no further work is done on it until Review is at or below 2. |
 
 ## Entry / exit policies
 
