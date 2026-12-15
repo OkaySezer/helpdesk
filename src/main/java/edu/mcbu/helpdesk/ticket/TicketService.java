@@ -29,17 +29,23 @@ public class TicketService {
     public Ticket create(String title, String description) {
         requireValidTitle(title);
         LocalDateTime createdAt = LocalDateTime.now(clock);
-        return new Ticket(title, description, TicketStatus.NEW, createdAt);
+        Ticket ticket = new Ticket(title, description, TicketStatus.NEW, createdAt);
+        return repository.save(ticket);
     }
 
-    /** All tickets. HD-3 (red): not implemented yet. */
+    /** All tickets. */
     public List<Ticket> list() {
-        return null;
+        return repository.findAll();
     }
 
-    /** A single ticket by id. HD-3 (red): not implemented yet. */
+    /**
+     * A single ticket by id.
+     *
+     * @throws TicketNotFoundException if no ticket has that id
+     */
     public Ticket get(long id) {
-        return null;
+        return repository.findById(id)
+                .orElseThrow(() -> new TicketNotFoundException(id));
     }
 
     private static void requireValidTitle(String title) {
