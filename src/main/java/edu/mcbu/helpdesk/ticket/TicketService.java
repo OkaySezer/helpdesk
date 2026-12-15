@@ -67,6 +67,22 @@ public class TicketService {
         return repository.save(ticket);
     }
 
+    /**
+     * Move a ticket to another lifecycle status.
+     *
+     * @throws IllegalArgumentException   if the target status is null
+     * @throws InvalidTransitionException if the lifecycle does not allow the move
+     * @throws TicketNotFoundException    if no ticket has that id
+     */
+    public Ticket transition(long id, TicketStatus target) {
+        if (target == null) {
+            throw new IllegalArgumentException("Target status must not be null");
+        }
+        Ticket ticket = get(id);
+        ticket.transitionTo(target);
+        return repository.save(ticket);
+    }
+
     private static void requireValidTitle(String title) {
         if (title == null || title.isBlank()) {
             throw new IllegalArgumentException("Ticket title must not be blank");

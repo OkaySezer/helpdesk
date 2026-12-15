@@ -10,7 +10,7 @@ public class Ticket {
     private Long id;
     private final String title;
     private final String description;
-    private final TicketStatus status;
+    private TicketStatus status;
     private final LocalDateTime createdAt;
     private TicketCategory category;
     private TicketPriority priority;
@@ -40,6 +40,18 @@ public class Ticket {
 
     public TicketStatus getStatus() {
         return status;
+    }
+
+    /**
+     * Move this ticket to {@code target} if the lifecycle allows it.
+     *
+     * @throws InvalidTransitionException if the move is not allowed from the current status
+     */
+    public void transitionTo(TicketStatus target) {
+        if (!status.canTransitionTo(target)) {
+            throw new InvalidTransitionException(status, target);
+        }
+        this.status = target;
     }
 
     public LocalDateTime getCreatedAt() {
