@@ -48,9 +48,23 @@ public class TicketService {
                 .orElseThrow(() -> new TicketNotFoundException(id));
     }
 
-    /** Classify a ticket with a category and priority. HD-4 (red): not implemented yet. */
+    /**
+     * Classify a ticket with a category and priority.
+     *
+     * @throws IllegalArgumentException if category or priority is null
+     * @throws TicketNotFoundException  if no ticket has that id
+     */
     public Ticket classify(long id, TicketCategory category, TicketPriority priority) {
-        return null;
+        if (category == null) {
+            throw new IllegalArgumentException("Ticket category must not be null");
+        }
+        if (priority == null) {
+            throw new IllegalArgumentException("Ticket priority must not be null");
+        }
+        Ticket ticket = get(id);
+        ticket.setCategory(category);
+        ticket.setPriority(priority);
+        return repository.save(ticket);
     }
 
     private static void requireValidTitle(String title) {
