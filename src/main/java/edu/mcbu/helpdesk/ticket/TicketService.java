@@ -83,6 +83,19 @@ public class TicketService {
         return repository.save(ticket);
     }
 
+    /**
+     * Move a ticket to another lifecycle status on behalf of {@code actor}.
+     *
+     * @throws IllegalArgumentException          if the actor or target status is null
+     * @throws InvalidTransitionException        if the lifecycle does not allow the move
+     * @throws TransitionNotPermittedException   if the actor may not make this move
+     * @throws TicketNotFoundException           if no ticket has that id
+     */
+    public Ticket transition(long id, TicketStatus target, Actor actor) {
+        // HD-7 red: permissions not checked yet
+        return transition(id, target);
+    }
+
     private static void requireValidTitle(String title) {
         if (title == null || title.isBlank()) {
             throw new IllegalArgumentException("Ticket title must not be blank");
