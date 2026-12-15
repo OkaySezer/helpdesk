@@ -68,23 +68,24 @@ public class TicketService {
     }
 
     /**
-     * Move a ticket to another lifecycle status.
+     * Move a ticket along the lifecycle without a permission check.
+     *
+     * <p>Package-private on purpose: callers outside this package must use
+     * {@link #transition(long, TicketStatus, Actor)} so that HD-7 permissions
+     * cannot be bypassed. Kept for the HD-6 lifecycle tests.
      *
      * @throws IllegalArgumentException   if the target status is null
      * @throws InvalidTransitionException if the lifecycle does not allow the move
      * @throws TicketNotFoundException    if no ticket has that id
      */
-    public Ticket transition(long id, TicketStatus target) {
-        if (target == null) {
-            throw new IllegalArgumentException("Target status must not be null");
-        }
-        Ticket ticket = get(id);
-        ticket.transitionTo(target);
-        return repository.save(ticket);
+    Ticket transition(long id, TicketStatus target) {
+        requireTarget(target);
+        return move(get(id), target);
     }
 
     /**
      * Move a ticket to another lifecycle status on behalf of {@code actor}.
+     * The lifecycle is checked first, then the actor's permission.
      *
      * @throws IllegalArgumentException          if the actor or target status is null
      * @throws InvalidTransitionException        if the lifecycle does not allow the move
@@ -95,33 +96,27 @@ public class TicketService {
         if (actor == null) {
             throw new IllegalArgumentException("Actor must not be null");
         }
-        if (target == null) {
-            throw new IllegalArgumentException("Target status must not be null");
-        }
+        requireTarget(target);
         Ticket ticket = get(id);
         TicketStatus from = ticket.getStatus();
         if (!from.canTransitionTo(target)) {
             throw new InvalidTransitionException(from, target);
         }
-        if (!isPermitted(ticket, target, actor)) {
+        if (!TransitionPolicy.permits(actor, ticket, target)) {
             throw new TransitionNotPermittedException(actor, from, target);
         }
+        return move(ticket, target);
+    }
+
+    private Ticket move(Ticket ticket, TicketStatus target) {
         ticket.transitionTo(target);
         return repository.save(ticket);
     }
 
-    private static boolean isPermitted(Ticket ticket, TicketStatus target, Actor actor) {
-        boolean isAssignedTechnician = actor.role() == Role.TECHNICIAN
-                && actor.username().equals(ticket.getAssignee());
-        boolean isOwnRequester = actor.role() == Role.REQUESTER
-                && actor.username().equals(ticket.getRequester());
-        boolean isSupervisor = actor.role() == Role.SUPERVISOR;
-        return switch (target) {
-            case ASSIGNED -> actor.role() == Role.TECHNICIAN || isSupervisor;
-            case IN_PROGRESS, RESOLVED -> isAssignedTechnician;
-            case CLOSED, REOPENED -> isOwnRequester || isSupervisor;
-            case NEW -> false;
-        };
+    private static void requireTarget(TicketStatus target) {
+        if (target == null) {
+            throw new IllegalArgumentException("Target status must not be null");
+        }
     }
 
     private static void requireValidTitle(String title) {
